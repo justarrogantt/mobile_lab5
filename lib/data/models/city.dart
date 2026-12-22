@@ -21,4 +21,14 @@ class City {
       admin1: json['admin1'] as String? ?? '',
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'latitude': latitude,
+      'longitude': longitude,
+      'country': country,
+      'admin1': admin1,
+    };
+  }
 }
