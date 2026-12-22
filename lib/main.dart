@@ -20,10 +20,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ColorScheme.fromSeed(seedColor: Colors.deepPurple);
+
     return MaterialApp(
       title: 'Прогноз погоды',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        colorScheme: colors,
+        appBarTheme: AppBarThemeData(
+          backgroundColor: colors.surfaceContainer,
+          foregroundColor: colors.onSurface,
+        ),
       ),
       home: RepositoryProvider<http.Client>(
         create: (_) => http.Client(),

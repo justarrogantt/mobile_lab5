@@ -70,7 +70,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
               textCapitalization: TextCapitalization.words,
               onSubmitted: (_) => _search(),
               decoration: InputDecoration(
-                labelText: 'Город',
+                hintText: 'Город',
                 border: const OutlineInputBorder(),
                 suffixIcon: IconButton(
                   onPressed: _search,
@@ -150,7 +150,7 @@ class _ForecastView extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
@@ -163,20 +163,53 @@ class _ForecastView extends StatelessWidget {
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 12,
+                  alignment: WrapAlignment.center,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Icon(icon, size: 40),
+                    Icon(icon, size: 44),
                     Text(
                       '${weather.temperature.round()} °C',
-                      style: theme.textTheme.displaySmall,
+                      style: theme.textTheme.displayLarge,
+                      textAlign: TextAlign.center,
                     ),
                   ],
                 ),
-                Text(description, style: theme.textTheme.titleMedium),
+                Text(
+                  description,
+                  style: theme.textTheme.titleMedium,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 12),
-                Text('Влажность ${weather.humidity}%'),
-                Text('Ветер ${weather.windSpeed} км/ч'),
-                if (pressure != null) Text('Давление ${pressure.round()} гПа'),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _WeatherMetric(
+                          icon: Icons.water_drop_outlined,
+                          label: 'Влажность',
+                          value: '${weather.humidity}%',
+                        ),
+                        _WeatherMetric(
+                          icon: Icons.air,
+                          label: 'Ветер',
+                          value: '${weather.windSpeed} км/ч',
+                        ),
+                        if (pressure != null)
+                          _WeatherMetric(
+                            icon: Icons.speed_outlined,
+                            label: 'Давление',
+                            value: '${pressure.round()} гПа',
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -196,6 +229,41 @@ class _ForecastView extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _WeatherMetric extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+
+  const _WeatherMetric({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: Column(
+        children: [
+          Icon(icon, size: 18, color: theme.colorScheme.primary),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: theme.textTheme.bodySmall,
+            textAlign: TextAlign.center,
+          ),
+          Text(
+            value,
+            style: theme.textTheme.labelLarge,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 }

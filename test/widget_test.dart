@@ -52,7 +52,7 @@ void main() {
       if (++forecastRequests == 1) {
         return firstForecast.future;
       }
-      return _forecastResponse();
+      return _forecastResponse(pressure: 1021);
     });
     await _openWeather(tester, client);
     await _search(tester, 'Троицк');
@@ -68,7 +68,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(forecastRequests, 2);
     expect(find.text('-7 °C'), findsOneWidget);
-    expect(find.text('Влажность 80%'), findsOneWidget);
+    expect(find.text('Влажность'), findsOneWidget);
+    expect(find.text('80%'), findsOneWidget);
+    expect(find.text('Ветер'), findsOneWidget);
+    expect(find.text('12.5 км/ч'), findsOneWidget);
+    expect(find.text('Давление'), findsOneWidget);
+    expect(find.text('1021 гПа'), findsOneWidget);
     expect(find.text('Прогноз на 3 дня'), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -118,6 +123,7 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, 'Троицк'));
     await tester.pumpAndSettle();
     expect(find.text('-7 °C'), findsOneWidget);
+    expect(find.text('Давление'), findsNothing);
     expect(find.byTooltip('Убрать из избранного'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Избранные города'));
@@ -177,12 +183,13 @@ http.Response _cityResponse() => _jsonResponse({
   ],
 });
 
-http.Response _forecastResponse() => _jsonResponse({
+http.Response _forecastResponse({int? pressure}) => _jsonResponse({
   'current': {
     'temperature_2m': -7,
     'weather_code': 73,
     'relative_humidity_2m': 80,
     'wind_speed_10m': 12.5,
+    'surface_pressure': ?pressure,
   },
   'daily': {
     'time': ['2026-12-22', '2026-12-23', '2026-12-24'],
